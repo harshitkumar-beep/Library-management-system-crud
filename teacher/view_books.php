@@ -1,0 +1,67 @@
+<?php
+require '../db/db.php';
+
+$sql = "SELECT * FROM books";
+$result = $conn->query($sql);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Books</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-center mb-4 text-primary">
+            Books List
+        </h2>
+
+        <table class="table table-bordered table-hover table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Book Name</th>
+                    <th>Quantity</th>
+                    <th>Available Books</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            <?php
+            while($row = $result->fetch_assoc()){
+            ?>
+
+                <tr>
+                    <td><?php echo $row['book_id']; ?></td>
+                    <td><?php echo $row['book_name']; ?></td>
+                    <td><?php echo $row['quantity']; ?></td>
+                    <td><?php echo $row['available_books']; ?></td>
+                </tr>
+
+            <?php
+            }
+            ?>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
