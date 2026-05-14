@@ -16,8 +16,8 @@ if($_SERVER["REQUEST_METHOD"]== "POST"){
              
        $row = $result->fetch_assoc();
 
-       $_Session['username'] = $row['username'];
-       $_Session['role'] = $row['role'];
+       $_SESSION['username'] = $row['username'];
+       $_SESSION['role'] = $row['role'];
     
        if($row['role']== "teacher"){
                   header("Location: ../teacher/teacher_dashboard.php");
