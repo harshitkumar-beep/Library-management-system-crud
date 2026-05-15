@@ -6,13 +6,14 @@ $message = "";
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
 
-    $studentname = $_POST['username'];
+          
     $book_name = $_POST['book_name'];
     $issue_date = $_POST['issue_date'];
     $status = $_POST['status'];
+    $student_id = $_SESSION['student_id'];
 
-    $sql = "INSERT INTO issued_books(student_name,book_name, issue_date, status)
-            VALUES('$studentname','$book_name', '$issue_date', '$status')";
+    $sql = "INSERT INTO issued_books(book_name, issue_date, status,student_id)
+            VALUES('$book_name', '$issue_date', '$status', '$student_id')";
 
     if($conn->query($sql) == TRUE){
 
@@ -67,7 +68,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 }
                 ?>
 
-                <form method="POST">
+                <form action = "my_books.php"method="POST">
 
                     <div class="mb-3">
 
@@ -116,7 +117,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             required
                         >
 
-                        <input type="hidden" name="username" value=<?php echo $_SESSION['username'] ?>>
+                        
 
                     </div>
                  <div class="mb-3">
@@ -130,15 +131,15 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                  Select Status
                  </option>
 
-    <option value="Active">
-        Active
-    </option>
+                <option value="Active">
+                    Active
+                </option>
 
-    <option value="Non Active">
-        Non Active
-    </option>
+                <option value="Non Active">
+                    Non Active
+                </option>
 
-</select>
+                </select>
                     </div>
 
                     <button type="submit" class="btn btn-success w-100">

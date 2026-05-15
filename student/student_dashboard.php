@@ -2,6 +2,8 @@
 session_start();
 require '../db/db.php';
 
+$_SESSION['username'] = $row['username'];
+
 $sql = "SELECT * FROM books";
 $result = $conn->query($sql);
 ?>
@@ -53,7 +55,7 @@ $result = $conn->query($sql);
         </h1>
 
         <h4 class="text-secondary mb-4">
-            Welcome to Library
+            Welcome <?php echo $_SESSION['username']; ?>
         </h4>
 
         <div class="card shadow p-4">
