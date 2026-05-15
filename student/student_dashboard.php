@@ -2,7 +2,7 @@
 session_start();
 require '../db/db.php';
 
-$_SESSION['username'] = $row['username'];
+
 
 $sql = "SELECT * FROM books";
 $result = $conn->query($sql);

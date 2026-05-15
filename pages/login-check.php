@@ -16,7 +16,8 @@ if($_SERVER["REQUEST_METHOD"]== "POST"){
              
        $row = $result->fetch_assoc();
 
-       $_SESSION['username'] = $row['username'];
+       $_SESSION['username'] = $row['username']; 
+
        $_SESSION['student_id'] = $row['id'];
        $_SESSION['role'] = $row['role'];
 

@@ -12,7 +12,7 @@
     
     <h2 class="mb-4">Sign Up Form</h2>
 
-    <form action="registration.php" method="post">
+    <form action="registration.php" method="post" enctype="multipart/form-data">
 
         <div class="mb-3">
             <label class="form-label">Username</label>

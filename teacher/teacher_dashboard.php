@@ -93,14 +93,14 @@ $result = $conn->query($sql);
 
             <?php
             if($result->num_rows > 0){
-  $i = 0;
+
                 while($row = $result->fetch_assoc()){
             ?>
 
                 <tr>
-                    <td><?php echo $i++; ?></td>
+                    <td><?php echo $row ['id']?></td>
                     <td><?php echo $row['username']; ?></td>
-                    <td><?php echo $row['email']; ?></  td>
+                    <td><?php echo $row['email']; ?>  </td>
                     <td><?php echo $row['role']; ?></td>
 
                 </tr>
