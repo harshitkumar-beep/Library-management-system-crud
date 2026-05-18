@@ -3,9 +3,15 @@ session_start();
 
 include '../db/db.php';
 
+$limit = 5;
+
+$page = isset($_GET['page']) ? $_GET['page'] : 1;
+
+$start = ($page - 1) * $limit;
 
 $sql = "SELECT * FROM users
-            WHERE role = 'student' ";
+            WHERE role = 'student' 
+                LIMIT $start, $limit";
 
 $result = $conn->query($sql);
 ?>
@@ -117,7 +123,24 @@ $result = $conn->query($sql);
             </tbody>
 
         </table>
+        <?php
 
+       $totalQuery = "SELECT COUNT(*) as total FROM users WHERE role = 'student'";
+
+       $totalResult = $conn->query($totalQuery);
+
+       $totalRow = $totalResult->fetch_assoc();
+
+        $totalRecords = $totalRow['total'];
+
+       $totalPages = ceil($totalRecords / $limit);
+
+for($i = 1; $i <= $totalPages; $i++){
+    
+    echo "<a href='teacher_dashboard.php?page=$i' class='btn btn-primary m-1'>$i</a>";
+}
+?>
+   
     </div>
 
 </body>

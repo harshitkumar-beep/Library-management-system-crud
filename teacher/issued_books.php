@@ -44,6 +44,7 @@ $result = $conn->query($sql);
                 <th>Issue Date</th>
                 
                 <th>Status</th>
+                <th>Action</th>
 
             </tr>
 
@@ -66,6 +67,12 @@ $result = $conn->query($sql);
                 
 
                 <td><?php echo $row['status']; ?></td>
+                <td>
+                <a href="delete_issued_books.php?issue_id=<?php echo $row['issue_id']; ?>" 
+                   class="btn btn-danger btn-sm">
+                  Delete
+                </a>
+                </td>
 
             </tr>
 
@@ -86,7 +93,7 @@ $result = $conn->query($sql);
         </table>
 
     </div>
-
+     <a href="teacher_dashboard.php" class="btn btn-outline-primary">Home</a>
 </div>
 
 </body>

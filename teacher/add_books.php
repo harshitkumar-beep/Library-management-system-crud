@@ -1,12 +1,30 @@
 <?php
 $message = "";
+$book_name = "";
+$quantity = "";
+$available_books = "";
+
+$button = "Add Book";
+
 require '../db/db.php';
 if($_SERVER["REQUEST_METHOD"] == "POST"){
+  if(isset($_GET['book_id'])){
+    $book_id = $_GET['book_id'];
+    $edit = "SELECT * FROM books Where book_id = '$book_id'";
+    $result = $conn->query($edit);
+    $edit_row=$result->fetch_assoc();
 
+    $book_name = $edit_row['book_name'];
+    $quantity = $edit_row['quantity'];
+    $available_books = $edit_row['available_books'];
+    $button = "update Book";
+  }
     
     $book_name = $_POST['book_name'];
     $quantity = $_POST['quantity'];
     $available_books = $_POST['available_books'];
+
+    
 
     $sql = "INSERT INTO books( book_name, quantity,available_books)
             VALUES( '$book_name', '$quantity','$available_books')";
@@ -56,7 +74,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 }
                 ?>
 
-                <form method="POST">
+                <form method="POST"  enctype="multipart/form-data">
 
                     <div class="mb-3">
 
@@ -69,6 +87,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             name="book_name"
                             class="form-control"
                             required
+                            value="<?php echo $book_name; ?>"
                         >
 
                     </div>
@@ -84,6 +103,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             name="quantity"
                             class="form-control"
                             required
+                             value="<?php echo $quantity; ?>"
                         >
 
                     </div>
@@ -99,6 +119,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             name="available_books"
                             class="form-control"
                             required
+                            value="<?php  echo $available_books; ?>"
                         >
 
                     </div>
@@ -106,7 +127,18 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                     <button type="submit" class="btn btn-success w-100">
                         Add Book
                     </button>
+                 
+                    <div class="mb-3">
 
+                    <label class="form-label">
+                        Book Image
+                  </label>
+
+                   <input type="file"
+                   name="image"
+                   class="form-control">
+                   
+                   </div>
                 </form>
 
             </div>
@@ -116,6 +148,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     </div>
 
 </div>
-    
+    <a href="teacher_dashboard.php" class="btn btn-outline-primary">Home</a>
 </body>
 </html>

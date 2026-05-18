@@ -107,7 +107,7 @@ $result = $conn->query($sql);
         </table>
 
     </div>
-
+  <a href="student_dashboard.php" class="btn btn-outline-primary">Home</a>
 </div>
 
 </body>

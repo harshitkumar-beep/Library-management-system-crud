@@ -157,6 +157,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     </div>
 
 </div>
-
+  <div>
+    <a href="student_dashboard.php" class="btn btn-outline-primary">Home</a>
+  </div>
 </body>
 </html>

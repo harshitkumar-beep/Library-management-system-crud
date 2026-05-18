@@ -34,6 +34,7 @@ $result = $conn->query($sql);
                     <th>Book Name</th>
                     <th>Quantity</th>
                     <th>Available Books</th>
+                    <th>Action</th>
                 </tr>
 
             </thead>
@@ -45,12 +46,25 @@ $result = $conn->query($sql);
             ?>
 
                 <tr>
-                    <td><?php echo $row['book_id']; ?></td>
-                    <td><?php echo $row['book_name']; ?></td>
-                    <td><?php echo $row['quantity']; ?></td>
-                    <td><?php echo $row['available_books']; ?></td>
-                </tr>
 
+               <td><?php echo $row['book_id']; ?></td>
+
+              <td><?php echo $row['book_name']; ?></td>
+
+              <td><?php echo $row['quantity']; ?></td>
+
+            <td><?php echo $row['available_books']; ?></td>
+
+              <td>
+
+        <a href="add_books.php?book_id=<?php echo $row['book_id']; ?>"
+           class="btn btn-warning btn-sm">
+           Update
+        </a>
+
+    </td>
+
+</tr>
             <?php
             }
             ?>
@@ -58,9 +72,9 @@ $result = $conn->query($sql);
             </tbody>
 
         </table>
-
+        
     </div>
-
+    <a href="teacher_dashboard.php" class="btn btn-outline-primary">Home</a>
 </div>
 
 </body>
