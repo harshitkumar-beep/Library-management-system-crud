@@ -35,6 +35,8 @@ $result = $conn->query($sql);
                     <th>Quantity</th>
                     <th>Available Books</th>
                     <th>Action</th>
+                    <th>Image</th>
+                    <th>PDF</th>
                 </tr>
 
             </thead>
@@ -63,6 +65,26 @@ $result = $conn->query($sql);
         </a>
 
     </td>
+   <td>
+
+<img
+src="../uploads/images/<?php echo $row['image']; ?>"
+width="80"
+height="100"
+>
+
+</td>
+
+<td>
+
+<a
+href="../uploads/pdfs/<?php echo $row['pdf_file']; ?>"
+target="_blank"
+class="btn btn-primary btn-sm"
+>
+View PDF
+</a>
+    
 
 </tr>
             <?php

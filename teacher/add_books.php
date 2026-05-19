@@ -1,44 +1,78 @@
 <?php
+
+require '../db/db.php';
+
+$edit_mode = false;
 $message = "";
+
 $book_name = "";
 $quantity = "";
 $available_books = "";
 
 $button = "Add Book";
 
-require '../db/db.php';
-if($_SERVER["REQUEST_METHOD"] == "POST"){
-  if(isset($_GET['book_id'])){
+
+// EDIT MODE
+if(isset($_GET['book_id'])){
+      $edit_mode = true;
     $book_id = $_GET['book_id'];
-    $edit = "SELECT * FROM books Where book_id = '$book_id'";
+
+    $edit = "SELECT * FROM books WHERE book_id='$book_id'";
+
     $result = $conn->query($edit);
-    $edit_row=$result->fetch_assoc();
+
+    $edit_row = $result->fetch_assoc();
 
     $book_name = $edit_row['book_name'];
     $quantity = $edit_row['quantity'];
     $available_books = $edit_row['available_books'];
-    $button = "update Book";
-  }
-    
+
+    $button = "Update Book";
+}
+
+
+
+// FORM SUBMIT
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+
     $book_name = $_POST['book_name'];
     $quantity = $_POST['quantity'];
     $available_books = $_POST['available_books'];
 
-    
 
-    $sql = "INSERT INTO books( book_name, quantity,available_books)
-            VALUES( '$book_name', '$quantity','$available_books')";
 
-    if($conn->query($sql) == TRUE){
+    // UPDATE
+    if(isset($_GET['book_id'])){
 
-        $message = "Book Added Successfully";
-        header("location:view_books.php");
+        $book_id = $_GET['book_id'];
+
+        $sql = "UPDATE books
+                SET
+                book_name='$book_name',
+                quantity='$quantity',
+                available_books='$available_books'
+                WHERE book_id='$book_id'";
 
     } else {
 
-        $message = "Failed To Add Book";
+        // INSERT
+        $sql = "INSERT INTO books(book_name, quantity, available_books)
+                VALUES('$book_name', '$quantity', '$available_books')";
+    }
+
+
+
+    if($conn->query($sql) == TRUE){
+
+        header("Location:view_books.php");
+        exit();
+
+    } else {
+
+        $message = "Operation Failed";
     }
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -124,9 +158,25 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
                     </div>
 
-                    <button type="submit" class="btn btn-success w-100">
-                        Add Book
-                    </button>
+                    <?php
+if($edit_mode){
+?>
+
+<button type="submit" class="btn btn-warning w-100">
+    Update Book
+</button>
+
+<?php
+} else {
+?>
+
+<button type="submit" class="btn btn-success w-100">
+    Add Book
+</button>
+
+<?php
+}
+?>
                  
                     <div class="mb-3">
 
@@ -139,6 +189,20 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                    class="form-control">
                    
                    </div>
+                
+                   <div class="mb-3">
+
+                 <label class="form-label">
+                 Book PDF
+                 </label>
+
+                 <input type="file"
+                 name="pdf_file"
+                 class="form-control">
+
+</div>
+
+
                 </form>
 
             </div>
