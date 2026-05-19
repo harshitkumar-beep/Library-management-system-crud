@@ -76,15 +76,14 @@ height="100"
 </td>
 
 <td>
-
 <a
-href="../uploads/pdfs/<?php echo $row['pdf_file']; ?>"
+href="../uploads/pdf/<?php echo $row['pdf_file']; ?>"
 target="_blank"
 class="btn btn-primary btn-sm"
 >
 View PDF
 </a>
-    
+  </td>  
 
 </tr>
             <?php

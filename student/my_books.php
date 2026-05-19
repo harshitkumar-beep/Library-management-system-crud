@@ -1,54 +1,60 @@
 <?php
+
 session_start();
+
 require '../db/db.php';
 
 if(!isset($_SESSION['student_id'])){
+
     header("location:login.php");
     exit();
 }
 
 $student_id = $_SESSION['student_id'];
-$book_name = $_POST['book_name'];
-    $issue_date = $_POST['issue_date'];
-    $status = $_POST['status']; 
-
-$sql = "INSERT INTO issued_books(book_name, issue_date, status,student_id)
-            VALUES('$book_name', '$issue_date', '$status', '$student_id')";
-
-$result1=mysqli_query($conn, $sql);
 
 
-
-
-$sql = "SELECT  issued_books.*, users.username
+// FETCH STUDENT ISSUED BOOKS
+$sql = "SELECT issued_books.*, users.username
         FROM issued_books
         INNER JOIN users
         ON issued_books.student_id = users.id
         WHERE users.id = '$student_id'";
 
 $result = $conn->query($sql);
- 
 
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
 
     <title>My Books</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet">
 
 </head>
 
 <body class="bg-light">
 
 <div class="container mt-5">
+     <a
+    href="student_dashboard.php"
+    class="btn btn-outline-primary d-flex justify-content-center"
+    >
+    Home
+    </a>
+
 
     <div class="card shadow p-4">
+          
 
         <h2 class="text-center text-primary mb-4">
             My Issued Books
@@ -57,12 +63,14 @@ $result = $conn->query($sql);
         <table class="table table-bordered table-striped table-hover">
 
             <tr class="table-dark">
+
                 <th>ID</th>
                 <th>Student Name</th>
                 <th>Book Name</th>
                 <th>Issue Date</th>
-                
                 <th>Status</th>
+                <th>Action</th>
+
             </tr>
 
             <?php
@@ -73,22 +81,57 @@ $result = $conn->query($sql);
 
             <tr>
 
-                
+                <td>
+                    <?php echo $row['issue_id']; ?>
+                </td>
 
-    <td><?php echo $row['issue_id']; ?></td>
+                <td>
+                    <?php echo $row['username']; ?>
+                </td>
 
-    <td><?php echo $row['username']; ?></td>
+                <td>
+                    <?php echo $row['book_name']; ?>
+                </td>
 
-    <td><?php echo $row['book_name']; ?></td>
+                <td>
+                    <?php echo $row['issue_date']; ?>
+                </td>
 
-    <td><?php echo $row['issue_date']; ?></td>
+                <td>
+                    <?php echo $row['status']; ?>
+                </td>
 
-    
+                <td>
 
-    <td><?php echo $row['status']; ?></td>
+                <?php
+                if($row['status'] == "Active"){
+                ?>
 
-    </tr>
-        
+                <a
+                href="return_books.php?issue_id=<?php echo $row['issue_id']; ?>"
+                class="btn btn-danger btn-sm"
+                >
+                    Return Book
+                </a>
+
+                <?php
+                } else {
+                ?>
+
+                <button
+                class="btn btn-success btn-sm"
+                disabled
+                >
+                    Returned
+                </button>
+
+                <?php
+                }
+                ?>
+
+                </td>
+
+            </tr>
 
             <?php
                 }
@@ -107,7 +150,9 @@ $result = $conn->query($sql);
         </table>
 
     </div>
-  <a href="student_dashboard.php" class="btn btn-outline-primary">Home</a>
+
+    
+
 </div>
 
 </body>

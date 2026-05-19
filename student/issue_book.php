@@ -6,7 +6,7 @@ $message = "";
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
 
-          
+     
     $book_name = $_POST['book_name'];
     $issue_date = $_POST['issue_date'];
     $status = $_POST['status'];
@@ -17,7 +17,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
     if($conn->query($sql) == TRUE){
 
-        $message = "Book Issued Successfully";
+
+    header("Location: my_books.php");
+    exit();
+
 
     } else {
 
@@ -41,6 +44,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 </head>
 
 <body class="bg-light">
+
+   <div>
+    <a href="student_dashboard.php" class="btn btn-outline-primary d-flex justify-content-center" >Home</a>
+  </div>
 
 <div class="container mt-5">
 
@@ -68,7 +75,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 }
                 ?>
 
-                <form action = "my_books.php"method="POST">
+                <form method="POST">
 
                     <div class="mb-3">
 
@@ -135,8 +142,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                     Active
                 </option>
 
-                <option value="Non Active">
-                    Non Active
+                <option value="returned">
+                    returned
                 </option>
 
                 </select>
@@ -157,8 +164,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     </div>
 
 </div>
-  <div>
-    <a href="student_dashboard.php" class="btn btn-outline-primary">Home</a>
-  </div>
+  
 </body>
 </html>
