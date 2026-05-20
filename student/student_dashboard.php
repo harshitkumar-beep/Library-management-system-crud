@@ -16,6 +16,7 @@ $result = $conn->query($sql);
     <title>Student Dashboard</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://jquery.com/"></script>
 </head>
 
 <body class="bg-light">
@@ -58,11 +59,11 @@ $result = $conn->query($sql);
             Welcome <?php echo $_SESSION['username']; ?>
         </h4>
 
-        <div class="card shadow p-4">
+       <button type="submit" id="loadbooks" class="btn btn-success w-100">
 
-            <h3 class="mb-3 text-primary">
-                Available Books
-            </h3>
+                        Available Books
+
+                    </button>
 
             <table class="table table-bordered table-hover table-striped">
 
@@ -113,6 +114,28 @@ $result = $conn->query($sql);
         </div>
 
     </div>
+    <script>
+       $(document).ready(function()){
+        $(#loadbooks).click(function(data)){
+            $.ajax({
+             
+              url:"fetch_books.php",
+              type: "POST",
+              data : id,
+              datatype:"json";
+                  
+              
+              success: function(data){
+                 let 
+                $("#bookdata").html(data)   
+              } 
+            })
 
+        }
+       }
+
+
+
+    </script>
 </body>
 </html>
