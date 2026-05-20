@@ -1,8 +1,11 @@
 <?php
 session_start();
 require '../db/db.php';
+error_reporting(E_ALL);
+ini_set('display_errors',1);
 
 $message = "";
+$checkbooks = "";
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
 
@@ -11,10 +14,22 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     $issue_date = $_POST['issue_date'];
     $status = $_POST['status'];
     $student_id = $_SESSION['student_id'];
+    $book_id= $_POST['book_id'];
+    $checkbooks = "SELECT * FROM books
+                    WHERE books_id = '$book_id'
+                     AND status ='active' ";
+    
+    $result = $conn->query($checkbooks);
+             
+    if($result->num_rows > 0  ){
 
-    $sql = "INSERT INTO issued_books(book_name, issue_date, status,student_id)
-            VALUES('$book_name', '$issue_date', '$status', '$student_id')";
-
+            $bookErr = "Book is already issued by you";
+            
+        } else {
+            
+    $sql = "INSERT INTO issued_books(book_id,book_name, issue_date, status,student_id)
+            VALUES('$book_id','$book_name', '$issue_date', '$status', '$student_id')";
+           
     if($conn->query($sql) == TRUE){
 
 
@@ -26,6 +41,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
         $message = $conn->error;
     }
+}
 }
 ?>
 
@@ -107,7 +123,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                             ?>
 
                         </select>
-
+      
                     </div>
 
                     <div class="mb-3">
@@ -154,9 +170,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                         Issue Book
 
                     </button>
-
+                    
                 </form>
-
+      
             </div>
 
         </div>

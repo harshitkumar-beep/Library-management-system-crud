@@ -16,7 +16,7 @@ $result = $conn->query($sql);
     <title>Student Dashboard</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://jquery.com/"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 
 <body class="bg-light">
@@ -78,69 +78,13 @@ $result = $conn->query($sql);
 
                 </thead>
 
-                <tbody>
+                <tbody id="tableBody">
 
-                <?php
-                if($result->num_rows > 0){
-
-                    while($row = $result->fetch_assoc()){
-                ?>
-
-                    <tr>
-
-                        <td><?php echo $row['book_id']; ?></td>
-
-                        <td><?php echo $row['book_name']; ?></td>
-
-                        <td><?php echo $row['quantity']; ?></td>
-
-                        <td><?php echo $row['available_books']; ?></td>
-
-                    </tr>
-
-                <?php
-                    }
-
-                } else {
-
-                    echo "<tr><td colspan='4'>No Books Found</td></tr>";
-                }
-                ?>
-
-                </tbody>
-
+                 </tbody>
             </table>
-
+         <script src = "javascript/script.js"></script>
         </div>
 
     </div>
-    <script>
-       $(document).ready(function()){
-        $(#loadbooks).click(function(data)){
-            $.ajax({
-             
-              url:"fetch_books.php",
-              type: "POST",
-              data : id,
-              datatype:"json";
-                  
-              
-              success: function(data){
-                 let row = "";
-                
-                 $.each(data,function(index,book){
-                   row +=
-                   <tr>
-                    
-                 })
-              } 
-            })
-
-        }
-       }
-
-
-
-    </script>
-</body>
+    </body>
 </html>
