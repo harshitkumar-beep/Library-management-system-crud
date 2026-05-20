@@ -126,8 +126,13 @@ $result = $conn->query($sql);
                   
               
               success: function(data){
-                 let 
-                $("#bookdata").html(data)   
+                 let row = "";
+                
+                 $.each(data,function(index,book){
+                   row +=
+                   <tr>
+                    
+                 })
               } 
             })
 
