@@ -54,8 +54,9 @@
                                 name="password" 
                                 placeholder="Enter Password" 
                                 class="form-control"
-                                required
-                            >
+                                required 
+                                
+                            
                         </div>
 
                         <button type="submit" class="btn btn-primary w-100">

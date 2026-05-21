@@ -16,6 +16,10 @@ $result = $conn->query($sql);
 </head>
 
 <body class="bg-light">
+    </div>
+    <a href="teacher_dashboard.php" class="btn btn-outline-primary d-flex justify-content-center">Home</a>
+</div>
+
 
 <div class="container mt-5">
 
@@ -64,6 +68,11 @@ $result = $conn->query($sql);
            Update
         </a>
 
+        <a href="delete_view_books.php?book_id=<?php echo $row['book_id']; ?>" 
+                   class="btn btn-danger btn-sm">
+                  Delete
+                </a>
+
     </td>
    <td>
 
@@ -94,9 +103,6 @@ View PDF
 
         </table>
         
-    </div>
-    <a href="teacher_dashboard.php" class="btn btn-outline-primary">Home</a>
-</div>
-
+    
 </body>
 </html>

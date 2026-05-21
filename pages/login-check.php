@@ -4,13 +4,19 @@ session_start();
 
 include '../db/db.php';
 
-if($_SERVER["REQUEST_METHOD"] == "POST"){
+
+
+
+
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $username = $_POST["Username"];
 
     $password = $_POST["password"];
 
-
+    $message = "";
     // GET USER
     $sql = "SELECT * FROM users
             WHERE username='$username'";
@@ -18,13 +24,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     $result = $conn->query($sql);
 
 
-    if($result->num_rows > 0){
+    if ($result->num_rows > 0) {
 
         $row = $result->fetch_assoc();
 
 
         // VERIFY PASSWORD
-        if(password_verify($password, $row['password'])){
+        if (password_verify($password, $row['password'])) {
 
             $_SESSION['username'] = $row['username'];
 
@@ -34,11 +40,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
 
             // ROLE CHECK
-            if($row['role'] == "teacher"){
+            if ($row['role'] == "teacher") {
 
                 header("Location: ../teacher/teacher_dashboard.php");
 
-            } elseif($row['role'] == "student"){
+            } elseif ($row['role'] == "student") {
 
                 header("Location: ../student/student_dashboard.php");
             }
@@ -48,6 +54,12 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         } else {
 
             echo "Invalid Username or Password";
+            echo "
+             
+                  <a href='login.php'>back</a>
+          ";         
+
+
         }
 
     } else {

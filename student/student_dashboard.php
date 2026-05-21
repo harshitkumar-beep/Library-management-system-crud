@@ -74,6 +74,7 @@ $result = $conn->query($sql);
                         <th>Book Name</th>
                         <th>Quantity</th>
                         <th>Available Books</th>
+                        
                     </tr>
 
                 </thead>

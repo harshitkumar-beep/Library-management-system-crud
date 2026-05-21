@@ -29,10 +29,12 @@ if(isset($_GET['issue_id'])){
         // INCREASE AVAILABLE BOOKS
         $update_book = "UPDATE books
                         SET available_books =
-                        available_books + 1
+                        available_books + 1,quantity = quantity + 1
                         WHERE book_id='$book_id'";
 
         $conn->query($update_book);
+         
+        
 
         header("Location:my_books.php");
 

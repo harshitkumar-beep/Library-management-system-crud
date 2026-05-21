@@ -20,6 +20,7 @@ $(document).ready(function(){
                             <td>${book.book_name}</td>
                             <td>${book.quantity}</td>
                             <td>${book.available_books}</td>
+                            
                         </tr>
                     `;
                 });

@@ -14,24 +14,37 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     $issue_date = $_POST['issue_date'];
     $status = $_POST['status'];
     $student_id = $_SESSION['student_id'];
-    $book_id= $_POST['book_id'];
-    $checkbooks = "SELECT * FROM books
-                    WHERE books_id = '$book_id'
-                     AND status ='active' ";
+    $sql = "SELECT * FROM books WHERE book_name = '$book_name'";
+    $result = $conn->query($sql);
+   if($result->num_rows > 0){
+                while($row = $result->fetch_assoc()){
+                    $book_id = $row["book_id"];
+                }
+   }
+
+    $checkbooks = "SELECT * FROM issued_books
+                    WHERE book_name = '$book_name'
+                    AND student_id = '$student_id'
+                    AND status = 'Active'
+                    ";
     
     $result = $conn->query($checkbooks);
              
     if($result->num_rows > 0  ){
 
-            $bookErr = "Book is already issued by you";
+            $message = "Book is already issued by you";
             
         } else {
             
-    $sql = "INSERT INTO issued_books(book_id,book_name, issue_date, status,student_id)
-            VALUES('$book_id','$book_name', '$issue_date', '$status', '$student_id')";
+    $sql = "INSERT INTO issued_books(book_name, issue_date, status,student_id,book_id)
+            VALUES('$book_name', '$issue_date', '$status', '$student_id','$book_id')";
            
     if($conn->query($sql) == TRUE){
-
+      $sql2 =  "UPDATE books
+                        SET available_books =available_books -1,
+                        quantity = quantity -1
+                        WHERE book_id='$book_id'";
+          $result2 = $conn->query($sql2);
 
     header("Location: my_books.php");
     exit();
@@ -89,7 +102,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
                 <?php
                 }
-                ?>
+                ?>  
 
                 <form method="POST">
 
