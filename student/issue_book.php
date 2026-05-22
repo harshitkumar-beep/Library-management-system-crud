@@ -14,7 +14,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     $issue_date = $_POST['issue_date'];
     $status = $_POST['status'];
     $student_id = $_SESSION['student_id'];
-    $sql = "SELECT * FROM books WHERE book_name = '$book_name'";
+    $sql = "SELECT * FROM books WHERE book_name = '$book_name'  ";
     $result = $conn->query($sql);
    if($result->num_rows > 0){
                 while($row = $result->fetch_assoc()){
@@ -72,7 +72,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
 </head>
 
-<body class="bg-light">
+<body class="bg-dark">
 
    <div>
     <a href="student_dashboard.php" class="btn btn-outline-primary d-flex justify-content-center" >Home</a>

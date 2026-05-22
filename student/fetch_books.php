@@ -1,7 +1,9 @@
 <?php
-require '../db/db.php';
+require_once '../db/db.php';
 
-$sql ="SELECT * FROM books";
+$limit = 5;
+
+$sql ="SELECT * FROM books where is_deleted=0";
 $result = $conn->query( $sql);
 
 $books =[];

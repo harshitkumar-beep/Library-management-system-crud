@@ -4,7 +4,7 @@ require '../db/db.php';
 
 
 
-$sql = "SELECT * FROM books";
+$sql = "SELECT * FROM books WHERE is_deleted=0";
 $result = $conn->query($sql);
 ?>
 

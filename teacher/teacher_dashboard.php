@@ -3,17 +3,29 @@ session_start();
 
 include '../db/db.php';
 
+
+
+
+
 $limit = 5;
 
-$page = isset($_GET['page']) ? $_GET['page'] : 1;
+if ($page = isset($_GET["page"]) ?? '') {
+    $page = $_GET["page"];
+} else {
+    $page = 1;
+}
+;
 
-$start = ($page - 1) * $limit;
+$start_from = ($page - 1) * $limit;
 
-$sql = "SELECT * FROM users
-            WHERE role = 'student' 
-                LIMIT $start, $limit";
-
+$sql = "SELECT * FROM users WHERE role = 'student' LIMIT $start_from, $limit";
 $result = $conn->query($sql);
+
+
+
+
+
+
 ?>
 
 <!DOCTYPE html>
@@ -24,13 +36,13 @@ $result = $conn->query($sql);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teacher Dashboard</title>
 
-    
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body>
 
-    
+
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 
         <div class="container-fluid">
@@ -63,7 +75,7 @@ $result = $conn->query($sql);
 
     </nav>
 
-    
+
     <div class="container mt-5">
 
         <h1 class="mb-3">
@@ -90,58 +102,55 @@ $result = $conn->query($sql);
                     <th>id</th>
                     <th>username</th>
                     <th>email</th>
-                    
+
                     <th>role</th>
                 </tr>
             </thead>
 
             <tbody>
 
-            <?php
-            if($result->num_rows > 0){
+                <?php
+                if ($result->num_rows > 0) {
 
-                while($row = $result->fetch_assoc()){
-            ?>
+                    while ($row = $result->fetch_assoc()) {
+                        ?>
 
-                <tr>
-                    <td><?php echo $row ['id']?></td>
-                    <td><?php echo $row['username']; ?></td>
-                    <td><?php echo $row['email']; ?>  </td>
-                    <td><?php echo $row['role']; ?></td>
+                        <tr>
+                            <td><?php echo $row['id'] ?></td>
+                            <td><?php echo $row['username']; ?></td>
+                            <td><?php echo $row['email']; ?> </td>
+                            <td><?php echo $row['role']; ?></td>
 
-                </tr>
+                        </tr>
 
-            <?php
+                        <?php
+                    }
+
+                } else {
+
+                    echo "<tr><td colspan='4'>No Records Found</td></tr>";
                 }
-
-            } else {
-
-                echo "<tr><td colspan='4'>No Records Found</td></tr>";
-            }
-            ?>
+                ?>
 
             </tbody>
 
         </table>
-        <?php
 
-       $totalQuery = "SELECT COUNT(*) as total FROM users WHERE role = 'student'";
+        <div class="d-flex justify-content-center gap-3 mt-3">
 
-       $totalResult = $conn->query($totalQuery);
+            <a href="teacher_dashboard.php?page=<?php echo $page - 1; ?>" class="btn btn-primary">
+                PREVIOUS
+            </a>
 
-       $totalRow = $totalResult->fetch_assoc();
+            <p><?php echo $page; ?></p>
 
-        $totalRecords = $totalRow['total'];
+            <a href="teacher_dashboard.php?page=<?php echo $page + 1; ?>" class="btn btn-success">
+                NEXT
+            </a>
 
-       $totalPages = ceil($totalRecords / $limit);
-
-for($i = 1; $i <= $totalPages; $i++){
-    
-    echo "<a href='teacher_dashboard.php?page=$i' class='btn btn-primary m-1'>$i</a>";
-}
-?>
-   
+        </div>
     </div>
 
 </body>
+
 </html>

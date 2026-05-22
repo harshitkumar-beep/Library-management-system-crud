@@ -34,7 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $_SESSION['username'] = $row['username'];
 
-            $_SESSION['student_id'] = $row['id'];
+            $_SESSION['id'] = $row['id'];
 
             $_SESSION['role'] = $row['role'];
 
@@ -55,9 +55,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             echo "Invalid Username or Password";
             echo "
-             
+                     
                   <a href='login.php'>back</a>
-          ";         
+          ";
 
 
         }

@@ -22,7 +22,7 @@ if(isset($_GET['book_id'])){
 
     $book_id = $_GET['book_id'];
 
-    $edit = "SELECT * FROM books WHERE book_id='$book_id'";
+    $edit = "SELECT * FROM books WHERE book_id='$book_id' AND is_deleted=0";
 
     $result = $conn->query($edit);
 
@@ -95,7 +95,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 available_books='$available_books',
                 image='$image',
                 pdf_file='$pdf_file'
-                WHERE book_id='$book_id'";
+                WHERE book_id='$book_id' AND is_deleted=0";
 
     } else {
 

@@ -30,7 +30,7 @@ if(isset($_GET['issue_id'])){
         $update_book = "UPDATE books
                         SET available_books =
                         available_books + 1,quantity = quantity + 1
-                        WHERE book_id='$book_id'";
+                        WHERE book_id='$book_id' & is_deleted=0";
 
         $conn->query($update_book);
          

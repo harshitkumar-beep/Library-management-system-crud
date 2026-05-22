@@ -27,6 +27,9 @@ $result = $conn->query($sql);
 <body class="bg-light">
 
 <div class="container mt-5">
+     </div>
+     <a href="teacher_dashboard.php" class="btn btn-outline-dark">Home</a>
+</div>
 
     <div class="card shadow p-4">
 
@@ -92,9 +95,7 @@ $result = $conn->query($sql);
 
         </table>
 
-    </div>
-     <a href="teacher_dashboard.php" class="btn btn-outline-primary">Home</a>
-</div>
+    
 
 </body>
 </html>
