@@ -8,13 +8,10 @@ include '../db/db.php';
 
 
 $limit = 5;
-
-if ($page = isset($_GET["page"]) ?? '') {
-    $page = $_GET["page"];
-} else {
+$page = isset($_GET["page"]) ? (int) $_GET["page"] : 1;
+if ($page < 1) {
     $page = 1;
 }
-;
 
 $start_from = ($page - 1) * $limit;
 
@@ -30,14 +27,13 @@ $result = $conn->query($sql);
 
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teacher Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard</title>
 
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+ <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 
 <body>
@@ -70,6 +66,9 @@ $result = $conn->query($sql);
                 </a>
 
             </div>
+            
+
+
 
         </div>
 
@@ -93,7 +92,14 @@ $result = $conn->query($sql);
             </p>
 
         </div>
-
+       <nav class="navbar navbar-light bg-light">
+                <div class="container-fluid">
+                    <form class="d-flex">
+                        <input class="form-control me-2" id="searchbtn" type="search" placeholder="Search" aria-label="Search">
+                        <button class="btn btn-outline-success" type="submit">Search</button>
+                    </form>
+                </div>
+            </nav>
 
         <table class="table table-bordered table-striped">
 
@@ -104,9 +110,12 @@ $result = $conn->query($sql);
                     <th>email</th>
 
                     <th>role</th>
+                    <th>Action</th>
                 </tr>
             </thead>
+             <tbody id="search_result">
 
+                 </tbody>
             <tbody>
 
                 <?php
@@ -120,7 +129,10 @@ $result = $conn->query($sql);
                             <td><?php echo $row['username']; ?></td>
                             <td><?php echo $row['email']; ?> </td>
                             <td><?php echo $row['role']; ?></td>
-
+                            <td>
+                                <a href="delete_student.php?id=<?php echo $row['id']; ?>" class="btn btn-danger btn-sm">
+                                    Delete
+                                </a>
                         </tr>
 
                         <?php
@@ -133,24 +145,32 @@ $result = $conn->query($sql);
                 ?>
 
             </tbody>
-
+         
+         
         </table>
-
+       <script src = "javascript/script.js"></script>
         <div class="d-flex justify-content-center gap-3 mt-3">
 
             <a href="teacher_dashboard.php?page=<?php echo $page - 1; ?>" class="btn btn-primary">
                 PREVIOUS
             </a>
 
-            <p><?php echo $page; ?></p>
+            <p><?php echo $page
+            ;
 
-            <a href="teacher_dashboard.php?page=<?php echo $page + 1; ?>" class="btn btn-success">
+            ?></p>
+
+            <a href="teacher_dashboard.php?page=<?php
+
+            echo $page + 1;
+
+            ?>" class="btn btn-success">
                 NEXT
             </a>
 
         </div>
     </div>
-
+    
 </body>
 
 </html>

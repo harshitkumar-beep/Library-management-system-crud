@@ -1,5 +1,6 @@
 <?php
 session_start();
+
 require '../db/db.php';
 error_reporting(E_ALL);
 ini_set('display_errors',1);
@@ -12,10 +13,16 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
      
     $book_name = $_POST['book_name'];
     $issue_date = $_POST['issue_date'];
-    $status = $_POST['status'];
-    $student_id = $_SESSION['student_id'];
+    $status = $_POST['status']; 
+
+    // die($_SESSION['id']);
+    $student_id = $_SESSION['id'];
+    // print_r($student_id);
+    
+
     $sql = "SELECT * FROM books WHERE book_name = '$book_name'  ";
     $result = $conn->query($sql);
+    
    if($result->num_rows > 0){
                 while($row = $result->fetch_assoc()){
                     $book_id = $row["book_id"];
@@ -38,14 +45,16 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             
     $sql = "INSERT INTO issued_books(book_name, issue_date, status,student_id,book_id)
             VALUES('$book_name', '$issue_date', '$status', '$student_id','$book_id')";
+            // die($sql);
            
     if($conn->query($sql) == TRUE){
       $sql2 =  "UPDATE books
                         SET available_books =available_books -1,
                         quantity = quantity -1
                         WHERE book_id='$book_id'";
-          $result2 = $conn->query($sql2);
 
+          $result2 = $conn->query($sql2);
+          
     header("Location: my_books.php");
     exit();
 
