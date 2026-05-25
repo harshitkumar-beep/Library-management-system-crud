@@ -2,64 +2,65 @@
 session_start();
 require '../db/db.php';
 error_reporting(E_ALL);
-ini_set('display_errors',1);
+ini_set('display_errors', 1);
 
 $message = "";
 $checkbooks = "";
 
-if($_SERVER["REQUEST_METHOD"] == "POST"){
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-     
+
     $book_name = $_POST['book_name'];
     $issue_date = $_POST['issue_date'];
     $status = $_POST['status'];
     $student_id = $_SESSION['student_id'];
     $sql = "SELECT * FROM books WHERE book_name = '$book_name'  ";
     $result = $conn->query($sql);
-   if($result->num_rows > 0){
-                while($row = $result->fetch_assoc()){
-                    $book_id = $row["book_id"];
-                }
-   }
+    if ($result->num_rows > 0) {
+        while ($row = $result->fetch_assoc()) {
+            $book_id = $row["book_id"];
+        }
+    }
 
     $checkbooks = "SELECT * FROM issued_books
                     WHERE book_name = '$book_name'
                     AND student_id = '$student_id'
                     AND status = 'Active'
                     ";
-    
+
     $result = $conn->query($checkbooks);
-             
-    if($result->num_rows > 0  ){
 
-            $message = "Book is already issued by you";
-            
-        } else {
-            
-    $sql = "INSERT INTO issued_books(book_name, issue_date, status,student_id,book_id)
-            VALUES('$book_name', '$issue_date', '$status', '$student_id','$book_id')";
-           
-    if($conn->query($sql) == TRUE){
-      $sql2 =  "UPDATE books
-                        SET available_books =available_books -1,
-                        quantity = quantity -1
-                        WHERE book_id='$book_id'";
-          $result2 = $conn->query($sql2);
+    if ($result->num_rows > 0) {
 
-    header("Location: my_books.php");
-    exit();
-
+        $message = "Book is already issued by you";
 
     } else {
 
-        $message = $conn->error;
+        $sql = "INSERT INTO issued_books(book_name, issue_date, status,student_id,book_id)
+            VALUES('$book_name', '$issue_date', '$status', '$student_id','$book_id')";
+
+        if ($conn->query($sql) == TRUE) {
+            $sql2 = "UPDATE books
+                        SET available_books =available_books -1,
+                        quantity = quantity -1
+                        WHERE book_id='$book_id'";
+            $result2 = $conn->query($sql2);
+
+            header("Location: my_books.php");
+            exit();
+
+
+        } else {
+
+            $message = $conn->error;
+        }
     }
-}
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
@@ -74,125 +75,118 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
 <body class="bg-dark">
 
-   <div>
-    <a href="student_dashboard.php" class="btn btn-outline-primary d-flex justify-content-center" >Home</a>
-  </div>
+    <div>
+        <a href="student_dashboard.php" class="btn btn-outline-primary d-flex justify-content-center">Home</a>
+    </div>
 
-<div class="container mt-5">
+    <div class="container mt-5">
 
-    <div class="row justify-content-center">
+        <div class="row justify-content-center">
 
-        <div class="col-md-6">
+            <div class="col-md-6">
 
-            <div class="card shadow p-4">
+                <div class="card shadow p-4">
 
-                <h2 class="text-center mb-4 text-primary">
-                    Issue Book
-                </h2>
+                    <h2 class="text-center mb-4 text-primary">
+                        Issue Book
+                    </h2>
 
-                <?php
-                if($message != ""){
-                ?>
+                    <?php
+                    if ($message != "") {
+                        ?>
 
-                    <div class="alert alert-info">
+                        <div class="alert alert-info">
 
-                        <?php echo $message; ?>
+                            <?php echo $message; ?>
 
-                    </div>
+                        </div>
 
-                <?php
-                }
-                ?>  
+                        <?php
+                    }
+                    ?>
 
-                <form method="POST">
+                    <form method="POST">
 
-                    <div class="mb-3">
+                        <div class="mb-3">
 
-                        <label class="form-label">
-                            Select Book
-                        </label>
-
-                        <select name="book_name" class="form-select" required>
-
-                            <option value="">
+                            <label class="form-label">
                                 Select Book
-                            </option>
+                            </label>
 
-                            <?php
-                            $sql = "SELECT * FROM books";
-                            $result = $conn->query($sql);
+                            <select name="book_name" class="form-select" required>
 
-                            while($row = $result->fetch_assoc()){
-                            ?>
-
-                                <option value="<?php echo $row['book_name']; ?>">
-
-                                    <?php echo $row['book_name']; ?>
-
+                                <option value="">
+                                    Select Book
                                 </option>
 
-                            <?php
-                            }
-                            ?>
+                                <?php
+                                $sql = "SELECT * FROM books";
+                                $result = $conn->query($sql);
 
-                        </select>
-      
-                    </div>
+                                while ($row = $result->fetch_assoc()) {
+                                    ?>
 
-                    <div class="mb-3">
+                                    <option value="<?php echo $row['book_name']; ?>">
 
-                        <label class="form-label">
-                            Issue Date
-                        </label>
+                                        <?php echo $row['book_name']; ?>
 
-                        <input
-                            type="datetime-local"
-                            name="issue_date"
-                            class="form-control"
-                            value="<?php echo date('Y-m-d\TH:i'); ?>"
-                            required
-                        >
+                                    </option>
 
-                        
+                                    <?php
+                                }
+                                ?>
 
-                    </div>
-                 <div class="mb-3">
+                            </select>
 
-                 <label class="form-label">
-                Status
-                 </label>
-                <select name="status" class="form-select" required>
+                        </div>
 
-                <option value="">
-                 Select Status
-                 </option>
+                        <div class="mb-3">
 
-                <option value="Active">
-                    Active
-                </option>
+                            <label class="form-label">
+                                Issue Date
+                            </label>
 
-                <option value="returned">
-                    returned
-                </option>
+                            <input type="datetime-local" name="issue_date" class="form-control"
+                                value="<?php echo date('Y-m-d\TH:i'); ?>" required>
 
-                </select>
-                    </div>
 
-                    <button type="submit" class="btn btn-success w-100">
 
-                        Issue Book
+                        </div>
+                        <div class="mb-3">
 
-                    </button>
-                    
-                </form>
-      
+                            <label class="form-label">
+                                Status
+                            </label>
+                            <select name="status" class="form-select" required>
+
+                                <option value="">
+                                    Select Status
+                                </option>
+
+                                <option value="Active">
+                                    Active
+                                </option>
+
+                                
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">
+
+                            Issue Book
+
+                        </button>
+
+                    </form>
+
+                </div>
+
             </div>
 
         </div>
 
     </div>
 
-</div>
-  
 </body>
+
 </html>
