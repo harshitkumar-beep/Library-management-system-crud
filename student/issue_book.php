@@ -5,6 +5,14 @@ require '../db/db.php';
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
+
+if(!isset($_SESSION['student_id'])){
+   // die("Login Required");
+}
+
+$student_id = $_SESSION['student_id'];
+
+
 $message = "";
 $checkbooks = "";
 
@@ -16,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $status = $_POST['status']; 
 
     // die($_SESSION['id']);
-    $student_id = $_SESSION['id'];
+    $student_id = $_SESSION['student_id'];
     // print_r($student_id);
     
 

@@ -34,7 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $_SESSION['username'] = $row['username'];
 
-            $_SESSION['id'] = $row['id'];
+            $_SESSION['student_id'] = $row['id'];
 
             $_SESSION['role'] = $row['role'];
 
