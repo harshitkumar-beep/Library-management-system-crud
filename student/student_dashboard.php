@@ -35,6 +35,12 @@ $result = $conn->query($sql);
                     Issue Book
                 </a>
 
+               <a class="nav-link" href="request_book.php">
+                    Request a Book
+                </a>
+
+
+
                 <a class="nav-link" href="my_books.php">
                     My Books
                 </a>

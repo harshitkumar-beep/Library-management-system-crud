@@ -6,8 +6,8 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 
-if(!isset($_SESSION['student_id'])){
-   // die("Login Required");
+if (!isset($_SESSION['student_id'])) {
+    // die("Login Required");
 }
 
 $student_id = $_SESSION['student_id'];
@@ -20,21 +20,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
     $book_name = $_POST['book_name'];
-    $issue_date = $_POST['issue_date'];
-    $status = $_POST['status']; 
+    $issue_date = date('Y-m-d H:i:s');
+    $status = $_POST['status'];
+    $return_date = date('Y-m-d H:i:s', strtotime('+1 month'));
 
     // die($_SESSION['id']);
     $student_id = $_SESSION['student_id'];
     // print_r($student_id);
-    
+
 
     $sql = "SELECT * FROM books WHERE book_name = '$book_name'  ";
     $result = $conn->query($sql);
-   if($result->num_rows > 0){
-                while($row = $result->fetch_assoc()){
-                    $book_id = $row["book_id"];
-                }
-   }
+    if ($result->num_rows > 0) {
+        while ($row = $result->fetch_assoc()) {
+            $book_id = $row["book_id"];
+        }
+    }
 
     $checkbooks = "SELECT * FROM issued_books
                     WHERE book_name = '$book_name'
@@ -50,18 +51,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     } else {
 
-        $sql = "INSERT INTO issued_books(book_name, issue_date, status,student_id,book_id)
-            VALUES('$book_name', '$issue_date', '$status', '$student_id','$book_id')";
-           
-    if($conn->query($sql) == TRUE){
-      $sql2 =  "UPDATE books
+        $sql = "INSERT INTO issued_books(book_name, issue_date,return_date, status,student_id,book_id)
+            VALUES('$book_name', '$issue_date','$return_date, '$status', '$student_id','$book_id')";
+          //die($sql);
+        if ($conn->query($sql) == TRUE) {
+            $sql2 = "UPDATE books
                         SET available_books =available_books -1,
                         quantity = quantity -1
                         WHERE book_id='$book_id'";
-          $result2 = $conn->query($sql2);
-
-    header("Location: my_books.php");
-    exit();
+            $result2 = $conn->query($sql2);
+                 
+            header("Location: my_books.php");
+            exit();
 
 
         } else {
@@ -154,18 +155,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                         </div>
 
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                Issue Date
-                            </label>
-
-                            <input type="datetime-local" name="issue_date" class="form-control"
-                                value="<?php echo date('Y-m-d\TH:i'); ?>" required>
-
-
-
-                        </div>
+                       
                         <div class="mb-3">
 
                             <label class="form-label">
@@ -181,7 +171,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     Active
                                 </option>
 
-                                
+
                             </select>
                         </div>
 

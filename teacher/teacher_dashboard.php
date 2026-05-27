@@ -78,13 +78,13 @@ $result = $conn->query($sql);
     <div class="container mt-5">
 
         <h1 class="mb-3">
-            Welcome Teacher
+            Welcome <?php echo $_SESSION['username']; ?>
         </h1>
 
         <div class="card p-4 shadow mb-4">
 
             <h3>
-                Library Management System
+                School  Library Management System
             </h3>
 
             <p>
@@ -156,19 +156,27 @@ $result = $conn->query($sql);
                 PREVIOUS
             </a>
 
-            
-                <?php
-                echo "<button type='button'>$page</button>";
-                ?>
 
-            
+            <?php
+            echo "<button type='button'>$page</button>";
+            ?>
+
+
 
             <a href="teacher_dashboard.php?page=<?php
+            if ($page + 1 > 7) {
+                echo $page;
+            } else {
+                echo $page + 1;
+            }
 
-            echo $page + 1;
+
+
+
 
             ?>" class="btn btn-success">
                 NEXT
+
             </a>
 
         </div>
