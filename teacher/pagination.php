@@ -1,6 +1,7 @@
 <?php 
 
     require_once "../db/db.php";
+    include '../pages/session_check.php';
 
     $limit = 5;  
         

@@ -1,6 +1,7 @@
 <?php
 
 require "../db/db.php";
+include '../pages/session_check.php';
 
 $search_result = $_POST['search'];
 

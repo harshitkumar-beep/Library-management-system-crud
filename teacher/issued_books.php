@@ -25,11 +25,18 @@ $result = $conn->query($sql);
 </head>
 
 <body class="bg-light">
+    
+<div class="container-fluid">
+ <a
+    href="teacher_dashboard.php"
+    class="btn btn-outline-primary d-flex justify-content-center"
+    >
+        Home
+    </a>
 
-<div class="container mt-5">
-     </div>
-     <a href="teacher_dashboard.php" class="btn btn-outline-dark">Home</a>
 </div>
+<div class="container mt-5">
+     
 
     <div class="card shadow p-4">
 
@@ -45,7 +52,7 @@ $result = $conn->query($sql);
                 <th>Student Name</th>
                 <th>Book Name</th>
                 <th>Issue Date</th>
-                
+                <th>Return Date</th>
                 <th>Status</th>
                 <th>Action</th>
 
@@ -67,7 +74,7 @@ $result = $conn->query($sql);
 
                 <td><?php echo $row['issue_date']; ?></td>
 
-                
+                <td><?php echo $row['return_date']; ?></td>
 
                 <td><?php echo $row['status']; ?></td>
                 <td>

@@ -153,6 +153,17 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
 <body class="bg-light">
 
+<div class="container-fluid">
+ <a
+    href="teacher_dashboard.php"
+    class="btn btn-outline-primary d-flex justify-content-center"
+    >
+        Home
+    </a>
+
+</div>
+
+
 <div class="container mt-5">
 
     <div class="row justify-content-center">
@@ -356,14 +367,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
     </div>
 
-    <a
-    href="teacher_dashboard.php"
-    class="btn btn-outline-primary mt-3"
-    >
-        Home
-    </a>
-
-</div>
+   
 
 </body>
 </html>

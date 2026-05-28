@@ -37,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['student_id'] = $row['id'];
 
             $_SESSION['role'] = $row['role'];
-
+            $_SESSION['LAST_ACTIVITY'] = time();
 
             // ROLE CHECK
             if ($row['role'] == "teacher") {
@@ -48,6 +48,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 header("Location: ../student/student_dashboard.php");
             }
+             elseif ($row['role'] == "Admin") {
+
+                header("Location: ../admin/admin_dashboard.php");
+            } 
+
 
             exit();
 

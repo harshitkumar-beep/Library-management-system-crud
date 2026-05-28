@@ -1,5 +1,6 @@
 <?php
 include '../db/db.php';
+include '../pages/session_check.php';
 
 error_reporting(E_ALL);
 

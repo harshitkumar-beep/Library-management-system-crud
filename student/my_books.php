@@ -3,6 +3,7 @@
 session_start();
 
 require '../db/db.php';
+include '../pages/session_check.php';
 
 if(!isset($_SESSION['student_id'])){
 
@@ -69,6 +70,7 @@ $result = $conn->query($sql);
                 <th>Student Name</th>
                 <th>Book Name</th>
                 <th>Issue Date</th>
+                <th>Return Date</th>
                 <th>Status</th>
                 <th>Action</th>
 
@@ -97,7 +99,9 @@ $result = $conn->query($sql);
                 <td>
                     <?php echo $row['issue_date']; ?>
                 </td>
-
+                 <td>
+                    <?php echo $row['return_date']; ?>
+                </td>
                 <td>
                     <?php echo $row['status']; ?>
                 </td>

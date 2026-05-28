@@ -1,5 +1,6 @@
 <?php
 require '../db/db.php';
+include '../pages/session_check.php';
 
 $sql = "SELECT * FROM books where is_deleted=0";
 $result = $conn->query($sql);

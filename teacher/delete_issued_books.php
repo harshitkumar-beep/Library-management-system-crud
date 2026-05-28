@@ -1,5 +1,6 @@
 <?php
 include '../db/db.php';
+include '../pages/session_check.php';
 
 if(isset($_GET['issue_id'])){
     $issue_id= $_GET['issue_id'];

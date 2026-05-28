@@ -219,6 +219,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     Student
                                 </option>
 
+                                 <option value="Admin">
+                                    Admin
+                                </option>
+
                             </select>
 
                             <span class="text-danger">

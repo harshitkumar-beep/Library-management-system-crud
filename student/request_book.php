@@ -2,6 +2,8 @@
 session_start();
 
 require '../db/db.php';
+include '../pages/session_check.php';
+
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 $message = "";

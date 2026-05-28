@@ -52,8 +52,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } else {
 
         $sql = "INSERT INTO issued_books(book_name, issue_date,return_date, status,student_id,book_id)
-            VALUES('$book_name', '$issue_date','$return_date, '$status', '$student_id','$book_id')";
-          //die($sql);
+            VALUES('$book_name', '$issue_date','$return_date', '$status', '$student_id','$book_id')";
+         // die($sql);
         if ($conn->query($sql) == TRUE) {
             $sql2 = "UPDATE books
                         SET available_books =available_books -1,

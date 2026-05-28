@@ -2,7 +2,7 @@
 session_start();
 
 include '../db/db.php';
-
+ include '../pages/session_check.php';
 
 
 
@@ -13,13 +13,20 @@ if ($page < 1) {
     $page = 1;
 }
 
+
 $start_from = ($page - 1) * $limit;
 
 $sql = "SELECT * FROM users WHERE role = 'student' LIMIT $start_from, $limit";
 $result = $conn->query($sql);
 
+$total_query = "SELECT COUNT(*) as total FROM users WHERE role = 'student'";
+$total_result = $conn->query($total_query);
 
+$total_row = mysqli_fetch_assoc($total_result);
 
+$total_records = $total_row['total'];
+
+$totalpages = ceil($total_records / $limit);
 
 
 
@@ -60,6 +67,10 @@ $result = $conn->query($sql);
                 <a class="nav-link" href="issued_books.php">
                     Issued Books
                 </a>
+               <a class="nav-link" href="issued_books.php">
+                    Requested Books
+                </a>
+
 
                 <a class="nav-link text-danger" href="../pages/logout.php">
                     Logout
@@ -131,9 +142,7 @@ $result = $conn->query($sql);
                             <td><?php echo $row['email']; ?> </td>
                             <td><?php echo $row['role']; ?></td>
                             <td>
-                                <a href="delete_student.php?id=<?php echo $row['id']; ?>" class="btn btn-danger btn-sm">
-                                    Delete
-                                </a>
+                               <a href="delete_student.php?id=<?php echo $row['id']."&page=".$page; ?>" class="btn btn-danger btn-sm">Delete Student</a>
                         </tr>
 
                         <?php
@@ -164,7 +173,7 @@ $result = $conn->query($sql);
 
 
             <a href="teacher_dashboard.php?page=<?php
-            if ($page + 1 > 7) {
+            if ($page + 1 > $totalpages) {
                 echo $page;
             } else {
                 echo $page + 1;
@@ -176,6 +185,7 @@ $result = $conn->query($sql);
 
             ?>" class="btn btn-success">
                 NEXT
+
 
             </a>
 

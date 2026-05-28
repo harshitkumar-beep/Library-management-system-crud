@@ -3,6 +3,7 @@
 session_start();
 
 require '../db/db.php';
+include '../pages/session_check.php';
 
 if(isset($_GET['issue_id'])){
 
