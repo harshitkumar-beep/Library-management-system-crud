@@ -16,7 +16,7 @@ $offset = ($page - 1) * $limit;
 /* FETCH STUDENTS */
 
 $sql = "SELECT * FROM users 
-        WHERE role = 'student' 
+        WHERE role = 'student'
         LIMIT $offset, $limit";
 
 $result = mysqli_query($conn, $sql);
@@ -48,7 +48,7 @@ while ($row = mysqli_fetch_assoc($result)) {
         <td>{$row['id']}</td>
         <td>{$row['username']}</td>
         <td>{$row['email']} </td>
-        <td>{$row['role']}></td>
+        <td>{$row['role']}</td>
     </tr>
 
     ";
@@ -102,20 +102,20 @@ if ($page > 1) {
 
 /* PAGE NUMBERS */
 
-for ($i = 1; $i <= $total_pages; $i++) {
 
-    $active = ($i == $page) ? "active" : "";
+
+    $active = "active";
 
     $output .= "
 
     <li class='page-item {$active}'>
         <a href='' class='page-link' id='{$i}'>
-            {$i}
+            {$page}/{$total_pages}
         </a>
     </li>
 
     ";
-}
+
 
 
 /* NEXT BUTTON */

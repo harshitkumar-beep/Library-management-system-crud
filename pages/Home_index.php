@@ -15,16 +15,16 @@
 
 <body class="container mt-5">
     <h2>School Library System</h2>
-    <div class="mb-3 mt-3">
-        <a href="sign_up.php" class="btn btn-primary w-100">
+    <div class="d-grid gap-3">
+        <a href="sign_up.php" class="btn btn-primary btn-lg rounded-3">
             Sign Up
         </a>
     </div>
 
     <br>
 
-    <div class="mb-3 mt-3">
-        <a href="login.php" class="btn btn-success w-100">
+    <div class="d-grid gap-3">
+        <a href="login.php" class="btn btn-secondary btn-lg rounded-3">
             Log In
         </a>
     </div>
